@@ -1,12 +1,11 @@
-import cors from 'cors';
-import express from 'express';
-import helmet from 'helmet';
-import { createProxyMiddleware } from 'http-proxy-middleware';
-import { config, corsOptions } from './config';
-import verifyJWT from './middleware/verifyJWT.middleware';
-import { ICommonRoute } from './model';
-import { protectedRoutes, publicRoutes } from './routes/proxyRoutes';
-import { loggerRequest } from './utils/logger';
+import cors from "cors";
+import express from "express";
+import helmet from "helmet";
+import { createProxyMiddleware } from "http-proxy-middleware";
+import { config, corsOptions } from "./config";
+import verifyJWT from "./middleware/verifyJWT.middleware";
+import { ICommonRoute } from "./model";
+import { protectedRoutes, publicRoutes } from "./routes/proxyRoutes";
 
 const app = express();
 const port = config.port;
@@ -39,7 +38,7 @@ protectedRoutes.forEach((route: ICommonRoute) => {
       target: route.target,
       changeOrigin: true,
       pathRewrite: {
-        [`^/api${route.path}`]: '',
+        [`^/api${route.path}`]: "",
       },
     })
   );
