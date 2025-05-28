@@ -1,4 +1,4 @@
 export interface ICommonRoute {
-    path: string;
-    target: string;
+  path: string;
+  target: string;
 }

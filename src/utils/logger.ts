@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from 'express';
+import { NextFunction, Request, Response } from "express";
 
 export const loggerRequest = (req: Request, res: Response, next: NextFunction) => {
   const timestamp = new Date().toISOString();

@@ -1,4 +1,18 @@
-*.log
-*.env
+# Local
+.DS_Store
+*.local
+*.log*
+
+# Dist
+node_modules
+@mf-types
+dist/
+
+# Packages
+pnpm-lock.yaml
 package-lock.json
-node_modules/
+
+# IDE
+.vscode/*
+!.vscode/extensions.json
+.idea
