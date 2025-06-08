@@ -1,0 +1,42 @@
+import * as dotenv from "dotenv";
+dotenv.config();
+
+const config = {
+  port: process.env.PORT,
+  env: process.env.ENVIRONMENT,
+  JWT_SECRET: process.env.JWT_SECRET || "default_secret_key",
+  DB_HOST: process.env.DB_HOST,
+  DB_PORT: process.env.DB_PORT,
+  DB_USERNAME: process.env.DB_USERNAME,
+  DB_PASSWORD: process.env.DB_PASSWORD,
+  DB_DATABASE: process.env.DB_DATABASE,
+};
+
+const thirdPartyConfig = {
+  GOOGLE_CLIENT_ID: process.env.GOOGLE_CLIENT_ID || "",
+  GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || "",
+  FACEBOOK_CLIENT_ID: process.env.FACEBOOK_CLIENT_ID || "",
+  FACEBOOK_APP_SECRET: process.env.FACEBOOK_CLIENT_SECRET || "",
+};
+
+const SERVICES_URL = {
+  USER: process.env.USER_SERVICE_URL || "http://localhost:4001",
+  PRODUCT: process.env.PRODUCT_SERVICE_URL || "http://localhost:4002",
+  ORDER: process.env.ORDER_SERVICE_URL || "http://localhost:4004",
+  PAYMENT: process.env.PAYMENT_SERVICE_URL || "http://localhost:4005",
+  INVENTORY: process.env.INVENTORY_SERVICE_URL || "http://localhost:4006",
+  ADMINISTRATION: process.env.ADMINISTRATION_SERVICE_URL || "http://localhost:4007",
+  NOTIFICATION: process.env.NOTIFICATION_SERVICE_URL || "http://localhost:4008",
+};
+
+const CLIENT_BASE_URL = process.env.CLIENT_URL || "http://localhost:3000";
+
+const corsOptions = {
+  origin: "*",
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"], // Allow specific HTTP methods
+  allowedHeaders: ["Content-Type"], // Allow specific headers
+  exposedHeaders: [""], // Expose a custom header
+  credentials: true,
+};
+
+export { CLIENT_BASE_URL, config, corsOptions, SERVICES_URL, thirdPartyConfig };
