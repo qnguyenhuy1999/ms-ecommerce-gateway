@@ -1,57 +1,29 @@
-import { SERVICES_URL } from "../config";
-import { ICommonRoute } from "../model";
+import { SERVICES_URL } from "@config";
+import { ICommonRoute } from "@models";
 
 const publicRoutes: ICommonRoute[] = [
   {
-    path: "/",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/login",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/register",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/google",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/google/callback",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/facebook",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/facebook/callback",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/forgot-password",
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: "/auth/reset-password",
+    path: "/users",
     target: SERVICES_URL.USER,
   },
 ];
 
 const protectedRoutes: ICommonRoute[] = [
   {
-    path: "/auth/logout",
+    path: `/users/logout`,
     target: SERVICES_URL.USER,
   },
   {
-    path: "/auth/refresh-token",
+    path: `/users/refresh-token`,
     target: SERVICES_URL.USER,
   },
   {
-    path: "/auth/change-password",
+    path: `/users/change-password`,
     target: SERVICES_URL.USER,
+  },
+  {
+    path: "/permissions",
+    target: SERVICES_URL.PERMISSION,
   },
   // {
   //   path: "/product",
