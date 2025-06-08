@@ -1,5 +1,6 @@
 import jwt, { SignOptions } from "jsonwebtoken";
-import { config, EXPIRE_TOKEN } from "../config";
+
+import { EXPIRE_TOKEN, config } from "@config";
 
 export function generateToken(
   payload: Record<string, any>,

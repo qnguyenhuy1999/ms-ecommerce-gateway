@@ -1,4 +1,5 @@
 import * as dotenv from "dotenv";
+
 dotenv.config();
 
 const config = {
@@ -20,8 +21,10 @@ const thirdPartyConfig = {
 };
 
 const SERVICES_URL = {
+  GATEWAY: process.env.GATEWAY_SERVICE_URL || "http://localhost:4000",
   USER: process.env.USER_SERVICE_URL || "http://localhost:4001",
-  PRODUCT: process.env.PRODUCT_SERVICE_URL || "http://localhost:4002",
+  PERMISSION: process.env.PERMISSION_SERVICE_URL || "http://localhost:4002",
+  PRODUCT: process.env.PRODUCT_SERVICE_URL || "http://localhost:4003",
   ORDER: process.env.ORDER_SERVICE_URL || "http://localhost:4004",
   PAYMENT: process.env.PAYMENT_SERVICE_URL || "http://localhost:4005",
   INVENTORY: process.env.INVENTORY_SERVICE_URL || "http://localhost:4006",

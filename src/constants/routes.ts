@@ -1,5 +1,5 @@
-import { SERVICES_URL } from "../config";
-import { ICommonRoute } from "../model";
+import { SERVICES_URL } from "@config";
+import { ICommonRoute } from "@models";
 
 const publicRoutes: ICommonRoute[] = [
   {
@@ -52,6 +52,10 @@ const protectedRoutes: ICommonRoute[] = [
   {
     path: "/auth/change-password",
     target: SERVICES_URL.USER,
+  },
+  {
+    path: "/permissions",
+    target: SERVICES_URL.PERMISSION,
   },
   // {
   //   path: "/product",

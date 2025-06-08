@@ -1,8 +1,9 @@
 import cors from "cors";
 import express from "express";
 import helmet from "helmet";
-import { config, corsOptions } from "./config";
-import router from "./routes";
+
+import { config, corsOptions } from "@config";
+import router from "@routes";
 
 const app = express();
 const port = config.port;

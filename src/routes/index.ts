@@ -1,9 +1,10 @@
 import { Request, Router } from "express";
 import { ClientRequest } from "http";
 import { createProxyMiddleware } from "http-proxy-middleware";
-import { protectedRoutes, publicRoutes } from "../constants/routes";
-import { authMiddleware } from "../middleware";
-import { ICommonRoute } from "../model";
+
+import { protectedRoutes, publicRoutes } from "@constants";
+import { authMiddleware } from "@middlewares";
+import { ICommonRoute } from "@models";
 
 const router = Router();
 

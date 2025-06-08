@@ -1,7 +1,8 @@
 import { NextFunction, Request, Response } from "express";
-import { ERROR_RESPONSE_MESSAGE } from "../constants";
-import { EHttpStatusCode } from "../enums";
-import { verifyTokenAsync } from "../utils";
+
+import { ERROR_RESPONSE_MESSAGE } from "@constants";
+import { EHttpStatusCode } from "@enums";
+import { verifyTokenAsync } from "@utils";
 
 const authMiddleware = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   const headers = req.headers;
@@ -9,6 +10,7 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction): 
 
   if (!accessToken) {
     res.status(EHttpStatusCode.Unauthorized).json({ status: EHttpStatusCode.Unauthorized, data: null, message: ERROR_RESPONSE_MESSAGE.tokenInvalid });
+    return;
   }
 
   try {
@@ -18,6 +20,7 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction): 
       res
         .status(EHttpStatusCode.Unauthorized)
         .json({ status: EHttpStatusCode.Unauthorized, data: null, message: ERROR_RESPONSE_MESSAGE.tokenInvalid });
+      return;
     }
 
     next();
