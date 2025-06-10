@@ -18,6 +18,11 @@ const thirdPartyConfig = {
   GOOGLE_CLIENT_SECRET: process.env.GOOGLE_CLIENT_SECRET || "",
   FACEBOOK_CLIENT_ID: process.env.FACEBOOK_CLIENT_ID || "",
   FACEBOOK_APP_SECRET: process.env.FACEBOOK_CLIENT_SECRET || "",
+
+  KAFKA: { brokers: [process.env.KAFKA_BROKER || "localhost:9092"], topic: "events" },
+  ELASTIC: { node: process.env.ELASTIC_URL || "http://localhost:9200", index: "events" },
+  REDIS: { url: process.env.REDIS_URL || "localhost:6379" },
+  RABBIT: { url: process.env.RABBIT_URL || "localhost:5672", queue: "tasks" },
 };
 
 const SERVICES_URL = {

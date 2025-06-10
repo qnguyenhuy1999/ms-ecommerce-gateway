@@ -1,6 +1,7 @@
 import { protectedRoutes, publicRoutes } from "./constants";
 import { authMiddleware } from "./middlewares";
 import { ICommonRoute } from "./models";
+import { main } from "./plugins/micro-services";
 import cors from "cors";
 import express from "express";
 import proxy from "express-http-proxy";
@@ -17,6 +18,8 @@ app.use(cors(corsOptions)); // Enable CORS
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+
+main().catch(console.error);
 
 // #region routes
 publicRoutes.forEach(({ path, target }: ICommonRoute) => {
