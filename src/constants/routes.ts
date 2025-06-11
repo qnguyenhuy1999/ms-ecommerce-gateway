@@ -1,6 +1,14 @@
 import { SERVICES_URL } from "@config";
 import { ICommonRoute } from "@models";
 
+const AUTH_ENDPOINT = {
+  REFRESH: "/refresh-token",
+};
+
+const USER_ENDPOINT = {
+  GET_CURRENT_USER_PROFILE: "/info",
+};
+
 const publicRoutes: ICommonRoute[] = [
   {
     path: "/users",
@@ -19,6 +27,14 @@ const protectedRoutes: ICommonRoute[] = [
   },
   {
     path: `/users/change-password`,
+    target: SERVICES_URL.USER,
+  },
+  {
+    path: `/users/info`,
+    target: SERVICES_URL.USER,
+  },
+  {
+    path: `/users/info/:id`,
     target: SERVICES_URL.USER,
   },
   {
@@ -51,4 +67,4 @@ const protectedRoutes: ICommonRoute[] = [
   // },
 ];
 
-export { protectedRoutes, publicRoutes };
+export { AUTH_ENDPOINT, protectedRoutes, publicRoutes, USER_ENDPOINT };

@@ -1,5 +1,6 @@
 import { thirdPartyConfig } from "@config";
 import { Client } from "@elastic/elasticsearch";
+import { IEventReceiveCommunicationService } from "@models";
 
 const es = new Client({
   node: thirdPartyConfig.ELASTIC.node,
@@ -16,10 +17,10 @@ async function ensureIndex() {
   }
 }
 
-async function indexEvent(event: any) {
+async function indexEvent(event: IEventReceiveCommunicationService) {
   await es.index({
     index: thirdPartyConfig.ELASTIC.index,
-    id: event.id,
+    id: event.correlationId,
     document: event,
   });
 }

@@ -22,8 +22,12 @@
       "@middlewares": ["middlewares"],
       "@models/*": ["models/*"],
       "@models": ["models"],
+      "@plugins/*": ["plugins/*"],
+      "@plugins": ["plugins"],
       "@routes/*": ["routes/*"],
       "@routes": ["routes"],
+      "@services/*": ["services/*"],
+      "@services": ["services"],
       "@utils/*": ["utils/*"],
       "@utils": ["utils"]
     } /* Specify a set of entries that re-map imports to additional lookup locations. */,
@@ -38,5 +42,6 @@
 
     "skipLibCheck": true /* Skip type checking all .d.ts files. */
   },
-  "exclude": ["node_modules", "build", "src/**/*.spec.ts", "src/**/*.test.ts"]
+  "exclude": ["node_modules", "build"],
+  "include": ["src"]
 }

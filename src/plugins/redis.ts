@@ -16,13 +16,17 @@ const client = new Redis(thirdPartyConfig.REDIS.url, {
   enableReadyCheck: true, // Enable ready check
 });
 
-async function cacheSet(key: any, val: any, ttl = 60) {
+async function cacheSet(key: string, val: any, ttl = 60) {
   await client.set(key, JSON.stringify(val), "EX", ttl);
 }
 
-async function cacheGet(key: any) {
+async function cacheGet(key: string): Promise<string | null> {
   const str = await client.get(key);
-  return str ? JSON.parse(str) : null;
+
+  if (!str) return null;
+
+  const dataCache: string | null = JSON.parse(str);
+  return dataCache;
 }
 
 export { cacheGet, cacheSet };

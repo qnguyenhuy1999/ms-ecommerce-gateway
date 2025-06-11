@@ -2,11 +2,27 @@ import { indexEvent } from "./elastic";
 import { sendTask } from "./rabbit";
 import { cacheSet } from "./redis";
 
-async function processEvent(event: any) {
+import { IEventReceiveCommunicationService } from "@models";
+
+async function processEvent(event: IEventReceiveCommunicationService) {
   await indexEvent(event);
-  await cacheSet(`event:${event.id}`, event, 30);
+  await cacheSet(`event:${event.correlationId}`, event, 30);
   await sendTask({ type: "process", payload: event });
-  console.log(`Received event: ${event.id}`);
+
+  // const { type, data, correlationId } = event;
+  const { type } = event;
+
+  // const eventData = {
+  //   ...data,
+  //   correlationId: data?.correlationId || correlationId,
+  // };
+
+  switch (type) {
+    default: {
+      console.log(`Received event: ${event.correlationId || "unknown"} of type: ${type}`);
+      break;
+    }
+  }
 }
 
 export { processEvent };
