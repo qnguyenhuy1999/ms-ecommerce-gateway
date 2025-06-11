@@ -39,7 +39,9 @@ export default {
   },
   externals: [nodeExternals()], // Exclude node_modules from the bundle
   plugins: [
-    new Dotenv(), // Loads .env into process.env
+    new Dotenv({
+      path: path.resolve(__dirname, ".env"),
+    }),
   ],
   devtool: "source-map", // Useful for debugging TypeScript
   optimization: {

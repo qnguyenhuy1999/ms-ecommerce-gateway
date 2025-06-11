@@ -1,7 +1,13 @@
-import { thirdPartyConfig } from "@/config";
+import { thirdPartyConfig } from "@config";
 import { Client } from "@elastic/elasticsearch";
 
-const es = new Client({ node: thirdPartyConfig.ELASTIC.node });
+const es = new Client({
+  node: thirdPartyConfig.ELASTIC.node,
+  headers: {
+    Accept: "application/vnd.elasticsearch+json; compatible-with=8",
+    "Content-Type": "application/vnd.elasticsearch+json; compatible-with=8",
+  },
+});
 
 async function ensureIndex() {
   const exists = await es.indices.exists({ index: thirdPartyConfig.ELASTIC.index });
