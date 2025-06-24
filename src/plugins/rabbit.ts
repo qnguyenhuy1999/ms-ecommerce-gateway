@@ -36,7 +36,6 @@ async function sendTask(task: any) {
     console.log("Task sent to RabbitMQ:", task);
   } catch (error) {
     console.error("Failed to send task to RabbitMQ:", error);
-    // Reset channel on error to trigger reconnection on next attempt
     channel = null;
     throw error;
   }

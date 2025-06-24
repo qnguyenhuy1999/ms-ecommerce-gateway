@@ -1,7 +1,9 @@
 {
   "compilerOptions": {
     /* Language and Environment */
-    "target": "es2016" /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */,
+    "lib": ["ES2021", "DOM"],
+
+    "target": "es2021" /* Set the JavaScript language version for emitted JavaScript and include compatible library declarations. */,
 
     /* Modules */
     "module": "commonjs" /* Specify what module code is generated. */,
@@ -22,13 +24,17 @@
       "@middlewares": ["middlewares"],
       "@models/*": ["models/*"],
       "@models": ["models"],
+      "@plugins/*": ["plugins/*"],
+      "@plugins": ["plugins"],
       "@routes/*": ["routes/*"],
       "@routes": ["routes"],
+      "@services/*": ["services/*"],
+      "@services": ["services"],
       "@utils/*": ["utils/*"],
       "@utils": ["utils"]
     } /* Specify a set of entries that re-map imports to additional lookup locations. */,
 
-    "outDir": "build" /* Specify an output folder for all emitted files. */,
+    "outDir": "dist" /* Specify an output folder for all emitted files. */,
 
     "esModuleInterop": true /* Emit additional JavaScript to ease support for importing CommonJS modules. This enables 'allowSyntheticDefaultImports' for type compatibility. */,
 
@@ -38,5 +44,6 @@
 
     "skipLibCheck": true /* Skip type checking all .d.ts files. */
   },
-  "exclude": ["node_modules", "build", "src/**/*.spec.ts", "src/**/*.test.ts"]
+  "exclude": ["node_modules", "dist"],
+  "include": ["src"]
 }

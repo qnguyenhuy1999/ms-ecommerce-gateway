@@ -13,14 +13,14 @@ RUN npm install -g pnpm && pnpm install --frozen-lockfile
 # Copy source code
 COPY . .
 
+# Set environment to production for build
+ENV NODE_ENV=production
+
 # Build the application
 RUN pnpm run build
 
 # Expose port (default Express port)
-EXPOSE 3000
-
-# Set environment to production
-ENV NODE_ENV=production
+EXPOSE 5000
 
 # Start the application
 CMD ["node", "dist/server.js"]

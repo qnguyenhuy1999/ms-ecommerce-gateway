@@ -1,26 +1,18 @@
 import { NextFunction, Request, Response } from "express";
 
-import { ERROR_RESPONSE_MESSAGE } from "@constants";
+import { SERVICES_URL } from "@config";
+import { ERROR_RESPONSE_MESSAGE, USER_ENDPOINT } from "@constants";
 import { EHttpStatusCode } from "@enums";
-import { verifyTokenAsync } from "@utils";
+import { IJwTPayload } from "@models";
+import { axiosInstance, cacheGet, cacheSet } from "@plugins";
+import { decodeToken, getUserAccessToken, verifyToken } from "@utils";
 
 const authMiddleware = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
-  const headers = req.headers;
-  const accessToken = headers["access-token"];
-
-  if (!accessToken) {
-    res
-      .status(EHttpStatusCode.Unauthorized)
-      .clearCookie("refresh_token")
-      .json({ status: EHttpStatusCode.Unauthorized, data: null, message: ERROR_RESPONSE_MESSAGE.tokenInvalid });
-    return;
-  }
-
   try {
-    // call user repository there to verify the token
-    const user = await verifyTokenAsync(accessToken as string);
+    const accessToken = getUserAccessToken(req);
+    const isValidToken = verifyToken(accessToken as string);
 
-    if (!user?.userId) {
+    if (!accessToken || !isValidToken) {
       res
         .status(EHttpStatusCode.Unauthorized)
         .clearCookie("refresh_token")
@@ -28,6 +20,32 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction): 
       return;
     }
 
+    const decoded = decodeToken(accessToken) as IJwTPayload;
+    const { userId } = decoded;
+
+    let userData = await cacheGet(`user:${userId}`);
+    if (userData) {
+      next();
+      return;
+    }
+
+    let role = null;
+
+    const { data: userInfo } = await axiosInstance.get(`${SERVICES_URL.USER}${USER_ENDPOINT.GET_CURRENT_USER_PROFILE}`, {
+      headers: req.headers,
+    });
+    if (decoded?.roleId) {
+      role = await axiosInstance.get(`${SERVICES_URL.PERMISSION}/${decoded.roleId}`, {
+        headers: req.headers,
+      });
+    }
+
+    userData = {
+      ...userInfo.data,
+      role: role,
+    };
+
+    await cacheSet(`user:${userId}`, userData);
     next();
   } catch (error) {
     res.status(EHttpStatusCode.Unauthorized).json({ status: EHttpStatusCode.Unauthorized, data: null, message: ERROR_RESPONSE_MESSAGE.tokenInvalid });

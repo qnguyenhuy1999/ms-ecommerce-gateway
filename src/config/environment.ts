@@ -11,6 +11,7 @@ const config = {
   DB_USERNAME: process.env.DB_USERNAME,
   DB_PASSWORD: process.env.DB_PASSWORD,
   DB_DATABASE: process.env.DB_DATABASE,
+  AXIOS_TIMEOUT: Number(process.env.AXIOS_TIMEOUT) || 5000,
 };
 
 const thirdPartyConfig = {
@@ -19,10 +20,14 @@ const thirdPartyConfig = {
   FACEBOOK_CLIENT_ID: process.env.FACEBOOK_CLIENT_ID || "",
   FACEBOOK_APP_SECRET: process.env.FACEBOOK_CLIENT_SECRET || "",
 
-  KAFKA: { brokers: [process.env.KAFKA_BROKER || "localhost:9092"], topic: "events" },
-  ELASTIC: { node: process.env.ELASTIC_URL || "http://localhost:9200", index: "events" },
-  REDIS: { url: process.env.REDIS_URL || "localhost:6379" },
-  RABBIT: { url: process.env.RABBIT_URL || "localhost:5672", queue: "tasks" },
+  KAFKA: {
+    brokers: [process.env.KAFKA_BROKER || "localhost:9092"],
+    clientId: process.env.KAFKA_CLIENT_ID || "ecommerce-gateway",
+    topic: process.env.KAFKA_TOPIC || "events",
+  },
+  ELASTIC: { node: process.env.ELASTIC_URL || "http://localhost:9200", index: process.env.ELASTIC_INDEX || "events" },
+  REDIS: { url: process.env.REDIS_URL || "redis://localhost:6379" },
+  RABBIT: { url: "amqp://guest:guest@localhost:5672", queue: process.env.RABBIT_QUEUE || "tasks" },
 };
 
 const SERVICES_URL = {
