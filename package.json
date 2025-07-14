@@ -1,6 +1,17 @@
 {
   "name": "ms-ecommerce-gateway",
   "version": "1.0.0",
+  "keywords": [],
+  "author": "Nguyen Quang Huy",
+  "license": "ISC",
+  "repository": {
+    "type": "git",
+    "url": "git+https://gitlab.com/qnguyenhuy1999/ms-ecommerce-gateway.git"
+  },
+  "bugs": {
+    "url": "https://gitlab.com/qnguyenhuy1999/ms-ecommerce-gateway/issues"
+  },
+  "homepage": "https://gitlab.com/qnguyenhuy1999/ms-ecommerce-gateway#readme",
   "description": "",
   "main": "src/index.ts",
   "scripts": {
@@ -11,9 +22,6 @@
     "prettier": "prettier ./src --write",
     "lint": "eslint src/**"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "type": "commonjs",
   "devDependencies": {
     "@eslint/js": "^9.27.0",

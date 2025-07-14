@@ -30,12 +30,12 @@ const protectedRoutes: ICommonRoute[] = [
   },
   {
     path: `/users`,
-    subPath: "/change-password",
+    subPath: "/info",
     target: SERVICES_URL.USER,
   },
   {
     path: `/users`,
-    subPath: "/info",
+    subPath: "/update-password",
     target: SERVICES_URL.USER,
   },
   {
@@ -43,14 +43,16 @@ const protectedRoutes: ICommonRoute[] = [
     subPath: "",
     target: SERVICES_URL.PERMISSION,
   },
-  // {
-  //   path: "/product",
-  //   target: SERVICES_URL.PRODUCT,
-  // },
-  // {
-  //   path: "/order",
-  //   target: SERVICES_URL.ORDER,
-  // },
+  {
+    path: "/products",
+    subPath: "",
+    target: SERVICES_URL.PRODUCT,
+  },
+  {
+    path: "/orders",
+    subPath: "",
+    target: SERVICES_URL.ORDER,
+  },
   // {
   //   path: "/payment",
   //   target: SERVICES_URL.PAYMENT,

@@ -3,7 +3,7 @@ import { NextFunction, Request, Response } from "express";
 import { SERVICES_URL } from "@config";
 import { ERROR_RESPONSE_MESSAGE, USER_ENDPOINT } from "@constants";
 import { EHttpStatusCode } from "@enums";
-import { IJwTPayload } from "@models";
+import { IJwTPayload, IUser } from "@models";
 import { axiosInstance, cacheGet, cacheSet } from "@plugins";
 import { decodeToken, getUserAccessToken, verifyToken } from "@utils";
 
@@ -23,8 +23,9 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction): 
     const decoded = decodeToken(accessToken) as IJwTPayload;
     const { userId } = decoded;
 
-    let userData = await cacheGet(`user:${userId}`);
+    let userData = (await cacheGet(`user:${userId}`)) as IUser;
     if (userData) {
+      req.user = userData;
       next();
       return;
     }
