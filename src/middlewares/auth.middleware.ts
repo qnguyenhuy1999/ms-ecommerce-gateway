@@ -32,11 +32,24 @@ const authMiddleware = async (req: Request, res: Response, next: NextFunction): 
     let role = null;
 
     const { data: userInfo } = await axiosInstance.get(`${SERVICES_URL.USER}${USER_ENDPOINT.GET_CURRENT_USER_PROFILE}`, {
-      headers: req.headers,
+      headers: {
+        Authorization: `Bearer ${accessToken}`,
+      },
     });
+
+    if (!userInfo) {
+      res
+        .status(EHttpStatusCode.Unauthorized)
+        .clearCookie("refresh_token")
+        .json({ status: EHttpStatusCode.Unauthorized, data: null, message: ERROR_RESPONSE_MESSAGE.tokenInvalid });
+      return;
+    }
+
     if (decoded?.roleId) {
       role = await axiosInstance.get(`${SERVICES_URL.PERMISSION}/${decoded.roleId}`, {
-        headers: req.headers,
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
       });
     }
 

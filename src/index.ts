@@ -34,9 +34,10 @@ async function startServer() {
   }
 }
 
-publicRoutes.forEach(({ path, target }: ICommonRoute) => {
+protectedRoutes.forEach(({ path, subPath, target }: ICommonRoute) => {
   app.use(
-    path,
+    `${path}${subPath}`,
+    authMiddleware,
     proxy(target, {
       proxyReqPathResolver: (req) => {
         const newPath = req.originalUrl.startsWith(path) ? req.originalUrl.slice(path.length) : req.originalUrl;
@@ -52,10 +53,9 @@ publicRoutes.forEach(({ path, target }: ICommonRoute) => {
   );
 });
 
-protectedRoutes.forEach(({ path, target }: ICommonRoute) => {
+publicRoutes.forEach(({ path, subPath, target }: ICommonRoute) => {
   app.use(
-    path,
-    authMiddleware,
+    `${path}${subPath}`,
     proxy(target, {
       proxyReqPathResolver: (req) => {
         const newPath = req.originalUrl.startsWith(path) ? req.originalUrl.slice(path.length) : req.originalUrl;

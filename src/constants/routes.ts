@@ -12,33 +12,35 @@ const USER_ENDPOINT = {
 const publicRoutes: ICommonRoute[] = [
   {
     path: "/users",
+    subPath: "",
     target: SERVICES_URL.USER,
   },
 ];
 
 const protectedRoutes: ICommonRoute[] = [
   {
-    path: `/users/logout`,
+    path: `/users`,
+    subPath: "/logout",
     target: SERVICES_URL.USER,
   },
   {
-    path: `/users/refresh-token`,
+    path: `/users`,
+    subPath: "/refresh-token",
     target: SERVICES_URL.USER,
   },
   {
-    path: `/users/change-password`,
+    path: `/users`,
+    subPath: "/change-password",
     target: SERVICES_URL.USER,
   },
   {
-    path: `/users/info`,
-    target: SERVICES_URL.USER,
-  },
-  {
-    path: `/users/info/:id`,
+    path: `/users`,
+    subPath: "/info",
     target: SERVICES_URL.USER,
   },
   {
     path: "/permissions",
+    subPath: "",
     target: SERVICES_URL.PERMISSION,
   },
   // {

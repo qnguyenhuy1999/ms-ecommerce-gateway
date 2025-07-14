@@ -14,7 +14,6 @@ interface IRole {
 
 interface IRoleResponse {
   adminRoleId: string;
-  // TODO: Update role code using default
   roleCode?: string;
   name: string;
   description?: string;
