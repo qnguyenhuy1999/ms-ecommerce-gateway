@@ -1,4 +1,4 @@
-import { NextFunction, Request, Response } from "express";
+import { NextFunction, Response } from "express";
 
 import { SERVICES_URL } from "@config";
 import { ERROR_RESPONSE_MESSAGE, USER_ENDPOINT } from "@constants";
@@ -7,7 +7,7 @@ import { IJwTPayload, IUser } from "@models";
 import { axiosInstance, cacheGet, cacheSet } from "@plugins";
 import { decodeToken, getUserAccessToken, verifyToken } from "@utils";
 
-const authMiddleware = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
+const authMiddleware = async (req: any, res: Response, next: NextFunction): Promise<void> => {
   try {
     const accessToken = getUserAccessToken(req);
     const isValidToken = verifyToken(accessToken as string);

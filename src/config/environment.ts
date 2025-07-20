@@ -5,7 +5,7 @@ dotenv.config();
 const config = {
   port: process.env.PORT,
   env: process.env.ENVIRONMENT,
-  JWT_SECRET: process.env.JWT_SECRET || "default_secret_key",
+  JWT_SECRET: process.env.JWT_SECRET || "",
   DB_HOST: process.env.DB_HOST,
   DB_PORT: process.env.DB_PORT,
   DB_USERNAME: process.env.DB_USERNAME,
@@ -23,11 +23,15 @@ const thirdPartyConfig = {
   KAFKA: {
     brokers: [process.env.KAFKA_BROKER || "localhost:9092"],
     clientId: process.env.KAFKA_CLIENT_ID || "ecommerce-gateway",
-    topic: process.env.KAFKA_TOPIC || "events",
   },
-  ELASTIC: { node: process.env.ELASTIC_URL || "http://localhost:9200", index: process.env.ELASTIC_INDEX || "events" },
+  ELASTIC: { node: process.env.ELASTIC_URL || "http://localhost:9200", index: process.env.ELASTIC_INDEX || "gateway" },
   REDIS: { url: process.env.REDIS_URL || "redis://localhost:6379" },
-  RABBIT: { url: "amqp://guest:guest@localhost:5672", queue: process.env.RABBIT_QUEUE || "tasks" },
+  RABBIT: {
+    url: process.env.RABBIT_URL || "amqp://localhost:5672",
+    queue: process.env.RABBIT_QUEUE || "tasks",
+    exchange: process.env.RABBIT_EXCHANGE || "tasks_exchange",
+    prefetchCount: Number(process.env.RABBIT_PREFETCH_COUNT) || 10,
+  },
 };
 
 const SERVICES_URL = {

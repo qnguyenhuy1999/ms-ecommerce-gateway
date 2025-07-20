@@ -7,11 +7,10 @@ import helmet from "helmet";
 
 import { config, corsOptions } from "@config";
 import { authMiddleware, serverErrorMiddleware } from "@middlewares";
-import { main as initMicroservices } from "@plugins";
-import { eventManager } from "@services";
+import { shutdownServices, startServices } from "@plugins";
 
 const app = express();
-const port = config.port;
+const PORT = config.port;
 
 app.use(helmet());
 app.use(cors(corsOptions));
@@ -23,13 +22,27 @@ type ProxyResData = string | Buffer<ArrayBufferLike> | Promise<string | Buffer<A
 
 async function startServer() {
   try {
-    await initMicroservices();
+    await startServices();
 
-    app.listen(port, () => {
-      console.log(`🚀 Gateway Service is running on http://localhost:${port}`);
+    const server = app.listen(PORT, () => {
+      console.log("🚀 Gateway Service is running on http://localhost:" + PORT);
+    });
+
+    const graceful = async (): Promise<void> => {
+      console.log("Shutting down...");
+      server.close();
+      await shutdownServices();
+      process.exit(0);
+    };
+
+    process.on("SIGINT", () => {
+      graceful().catch((err) => console.error(err));
+    });
+    process.on("SIGTERM", () => {
+      graceful().catch((err) => console.error(err));
     });
   } catch (error) {
-    console.error("❌ Failed to start Gateway server:", error);
+    console.error("Failed to start server:", error);
     process.exit(1);
   }
 }
@@ -69,17 +82,6 @@ publicRoutes.forEach(({ path, subPath, target }: ICommonRoute) => {
       },
     })
   );
-});
-
-app.get("/health", (req, res) => {
-  const pendingRequests = eventManager.getPendingRequestCount();
-  res.json({
-    status: "healthy",
-    service: "gateway",
-    timestamp: new Date().toISOString(),
-    pendingRequests,
-    uptime: process.uptime(),
-  });
 });
 
 app.use(serverErrorMiddleware);
